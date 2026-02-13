@@ -1,0 +1,186 @@
+/* General Page Styling */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3, #fad0c4);
+  text-align: center;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+h1 {
+  margin-top: 30px;
+  font-size: 3em;
+  animation: glow 2s infinite alternate;
+  font-family: 'Great Vibes', cursive;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 15px #ff6b6b; }
+  to { text-shadow: 0 0 30px #ff0000; }
+}
+
+p {
+  font-size: 1.3em;
+  margin: 15px;
+  font-family: 'Roboto', sans-serif;
+}
+
+/* Image Styling */
+img {
+  display: block;
+  margin: 20px auto;
+  width: 100px;
+  height: auto;
+  border-radius: 20px;
+  box-shadow: 0 0 25px pink;
+  animation: bounce 3s infinite;
+}
+
+/* Floating Hearts */
+.heart {
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  background: red;
+  transform: rotate(45deg);
+  animation: float 6s infinite;
+}
+.heart::before,
+.heart::after {
+  content: '';
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  background: red;
+  border-radius: 50%;
+}
+.heart::before { top: -12px; left: 0; }
+.heart::after { left: 12px; top: 0; }
+
+@keyframes float {
+  0% { transform: translateY(0) rotate(45deg); opacity: 1; }
+  100% { transform: translateY(-600px) rotate(45deg); opacity: 0; }
+}
+
+/* Gift Box Base */
+.gift-box {
+  width: 160px;
+  height: 160px;
+  background: #ff4d6d;
+  margin: 30px auto;
+  position: relative;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 0 20px #ff4d6d;
+  transition: transform 0.3s;
+}
+.gift-box:hover {
+  transform: scale(1.05);
+}
+
+/* Lid */
+.gift-lid {
+  width: 160px;
+  height: 40px;
+  background: #ff1e56;
+  position: absolute;
+  top: -40px;
+  left: 0;
+  border-radius: 10px 10px 0 0;
+  transition: transform 1s;
+}
+.gift-box.open .gift-lid {
+  transform: rotateX(120deg);
+}
+/* Decorative ribbons */
+.gift-box::before {
+  content: '';
+  position: absolute;
+  width: 30px;
+  height: 160px;
+  background: #fff;
+  left: 65px;
+  top: 0;
+}
+.gift-box::after {
+  content: '';
+  position: absolute;
+  width: 160px;
+  height: 30px;
+  background: #fff;
+  top: 65px;
+  left: 0;
+}
+
+/* Surprise Message */
+#surpriseMessage {
+  display: none;
+  font-size: 1.4em;
+  margin: 20px;
+  line-height: 1.6em;
+  font-style: italic;
+  color: #fff;
+  text-shadow: 0 0 15px #ff4d6d;
+  animation: fadeIn 2s forwards;
+  font-family: 'I Love Glitter', cursive;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* 📱 Responsive Design */
+@media (max-width: 768px) {
+  .gift-box {
+    width: 120px;
+    height: 120px;
+  }
+  .gift-lid {
+    width: 120px;
+    height: 30px;
+    top: -30px;
+  }
+  .gift-box::before {
+    width: 20px;
+    height: 120px;
+    left: 50px;
+  }
+  .gift-box::after {
+    width: 120px;
+    height: 20px;
+    top: 50px;
+  }
+  #surpriseMessage {
+    font-size: 1.2em;
+  }
+}
+
+@media (max-width: 480px) {
+   body{
+    width: 100%;
+    }
+  .gift-box {
+    width: 100px;
+    height: 100px;
+  }
+  .gift-lid {
+    width: 100px;
+    height: 25px;
+    top: -25px;
+  }
+  .gift-box::before {
+    width: 15px;
+    height: 100px;
+    left: 42px;
+  }
+  .gift-box::after {
+    width: 100px;
+    height: 15px;
+    top: 40px;
+  }
+  #surpriseMessage {
+    font-size: 1em;
+  }
+}
